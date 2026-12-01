@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Sparky AI</string>
+    <string name="composer_placeholder">Ask anything</string>
+    <string name="send">Send</string>
+    <string name="empty_chat_title">Got a spark? Ask Sparky.</string>
+    <string name="prompt_tokens">Prompt tokens: %1$d</string>
+    <string name="error_message">Error: %1$s</string>
+    <string name="token_comparison_title">Token comparison</string>
+    <string name="compare_chip">Compare: %1$s</string>
+    <string name="compare_none">None</string>
+    <string name="prompt_name">Prompt</string>
+    <string name="tokens_unit">tokens</string>
+    <string name="more_tokens_verdict">%1$s uses %2$d more tokens (%3$d%% more)</string>
+    <string name="same_token_count">Both use the same number of tokens</string>
+    <string name="open_chat_history">Open chat history</string>
+    <string name="chat_history_title">Chats</string>
+    <string name="new_chat">New chat</string>
+    <string name="no_chats">No chats yet</string>
+    <string name="chat_options">Chat options</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="rename_chat_title">Rename chat</string>
+    <string name="chat_title_label">Chat title</string>
+    <string name="delete_chat_title">Delete chat?</string>
+    <string name="delete_chat_message">\"%1$s\" will be deleted. You cannot undo this.</string>
+    <string name="clear_all_chats">Delete all chats</string>
+    <string name="clear_all_chats_title">Delete all chats?</string>
+    <string name="clear_all_chats_message">All %1$d chats will be deleted. You cannot undo this.</string>
+    <string-array name="gemini_models" translatable="false">
+        <item>gemini-3.6-flash</item>
+        <item>gemini-3.8-flash</item>
+        <item>gemini-3.5-flash-lite</item>
+        <item>gemini-4-hydrogen</item>
+    </string-array>
+    <string-array name="comparison_languages">
+        <item>Hindi</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Kannada</item>
+        <item>Malayalam</item>
+        <item>Bengali</item>
+        <item>Marathi</item>
+        <item>Gujarati</item>
+        <item>Spanish</item>
+        <item>French</item>
+        <item>Japanese</item>
+        <item>Arabic</item>
+    </string-array>
+</resources>
