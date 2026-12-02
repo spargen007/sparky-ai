@@ -1,6 +1,6 @@
 # Sparky AI
 
-An Android chat app that talks to Gemini. I built it for Day 1 of the
+An Android chat app that talks to Gemini. I build it day by day in the
 [31 Days of Android AI](https://www.androidengineers.in/31-days-android-ai) challenge.
 
 The app shows how a large language model reads text as tokens. It counts the tokens of each
@@ -10,6 +10,9 @@ prompt, and it can compare the token count of the same text in two languages.
 
 - **Chat with Gemini.** Type a prompt and get a reply. The app uses Firebase AI Logic, so no
   API key is in the app.
+- **Streaming replies.** The reply shows chunk by chunk while Gemini writes it. A stop button
+  cancels the reply.
+- **Reply timing.** Each reply shows the time to first token (TTFT) and the total time.
 - **Prompt token count.** Each message shows how many tokens the prompt uses.
 - **Token comparison.** Select a second language before you send. The app translates the
   prompt, counts the tokens of both versions, and shows which one uses more.
@@ -26,7 +29,7 @@ Prompt
   │
   ├─ countTokens(prompt)
   ├─ (optional) translate → countTokens(translation) → comparison card
-  └─ earlier messages + prompt → Gemini → reply
+  └─ earlier messages + prompt → Gemini stream → reply chunks → TTFT and total time
 ```
 
 ## Tech stack
@@ -57,7 +60,7 @@ The Firebase configuration file is not in this repository. Use your own Firebase
 | `ChatScreen.kt` | Top bar, drawer, message list and composer |
 | `ChatViewModel.kt` | Chat state, Gemini calls, token counts and history actions |
 | `ChatMessages.kt` | Message bubbles, reply text and the token comparison card |
-| `ChatComposer.kt` | Prompt field, comparison language chip and send button |
+| `ChatComposer.kt` | Prompt field, comparison language chip and send/stop button |
 | `ChatHistoryDrawer.kt` | Chat list with rename and delete |
 | `ChatHistoryStore.kt` | Reads and writes the chat history file |
 | `ChatSettings.kt` | Saved model and comparison language |

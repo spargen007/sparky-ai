@@ -33,6 +33,7 @@ import androidx.core.content.edit
 fun ChatComposer(
     isSending: Boolean,
     onSend: (prompt: String, comparisonLanguage: String?) -> Unit,
+    onStop: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var prompt by rememberSaveable { mutableStateOf("") }
@@ -80,18 +81,22 @@ fun ChatComposer(
                 Spacer(modifier = Modifier.weight(1f))
                 FilledIconButton(
                     onClick = {
-                        onSend(prompt, comparisonOptions[selectedComparisonIndex].takeIf { selectedComparisonIndex > 0 })
-                        prompt = ""
+                        if (isSending) {
+                            onStop()
+                        } else {
+                            onSend(prompt, comparisonOptions[selectedComparisonIndex].takeIf { selectedComparisonIndex > 0 })
+                            prompt = ""
+                        }
                     },
-                    enabled = prompt.isNotBlank() && !isSending,
+                    enabled = isSending || prompt.isNotBlank(),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.onSurface,
                         contentColor = MaterialTheme.colorScheme.surface
                     )
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_arrow_upward),
-                        contentDescription = stringResource(R.string.send)
+                        painter = painterResource(if (isSending) R.drawable.ic_stop else R.drawable.ic_arrow_upward),
+                        contentDescription = stringResource(if (isSending) R.string.stop else R.string.send)
                     )
                 }
             }

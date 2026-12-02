@@ -22,6 +22,8 @@ private const val COMPARISON = "comparison" //No I18N
 private const val LANGUAGE = "language" //No I18N
 private const val TRANSLATION = "translation" //No I18N
 private const val TRANSLATION_TOKENS = "translationTokens" //No I18N
+private const val TIME_TO_FIRST_TOKEN_MILLIS = "timeToFirstTokenMillis" //No I18N
+private const val TOTAL_MILLIS = "totalMillis" //No I18N
 
 class ChatHistoryStore(private val file: File) {
 
@@ -59,6 +61,8 @@ class ChatHistoryStore(private val file: File) {
         .putOpt(REPLY, reply)
         .putOpt(ERROR, error)
         .putOpt(COMPARISON, comparison?.toJson())
+        .putOpt(TIME_TO_FIRST_TOKEN_MILLIS, timeToFirstTokenMillis)
+        .putOpt(TOTAL_MILLIS, totalMillis)
 
     private fun TokenComparison.toJson() = JSONObject()
         .put(LANGUAGE, language)
@@ -84,7 +88,9 @@ class ChatHistoryStore(private val file: File) {
         promptTokens = if (has(PROMPT_TOKENS)) getInt(PROMPT_TOKENS) else null,
         reply = if (has(REPLY)) getString(REPLY) else null,
         comparison = optJSONObject(COMPARISON)?.toComparison(),
-        error = if (has(ERROR)) getString(ERROR) else null
+        error = if (has(ERROR)) getString(ERROR) else null,
+        timeToFirstTokenMillis = if (has(TIME_TO_FIRST_TOKEN_MILLIS)) getLong(TIME_TO_FIRST_TOKEN_MILLIS) else null,
+        totalMillis = if (has(TOTAL_MILLIS)) getLong(TOTAL_MILLIS) else null
     )
 
     private fun JSONObject.toComparison() = TokenComparison(

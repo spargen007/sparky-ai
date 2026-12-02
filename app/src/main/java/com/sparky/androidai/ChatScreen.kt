@@ -116,6 +116,7 @@ fun ChatScreen(modifier: Modifier = Modifier, viewModel: ChatViewModel = viewMod
                     onSend = { prompt, comparisonLanguage ->
                         viewModel.send(prompt, modelNames[selectedModelIndex], comparisonLanguage)
                     },
+                    onStop = viewModel::stopReply,
                     modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
                 )
             }

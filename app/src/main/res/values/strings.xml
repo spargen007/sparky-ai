@@ -4,6 +4,11 @@
     <string name="send">Send</string>
     <string name="empty_chat_title">Got a spark? Ask Sparky.</string>
     <string name="prompt_tokens">Prompt tokens: %1$d</string>
+    <string name="stop">Stop</string>
+    <string name="time_to_first_token_label">TTFT</string>
+    <string name="total_time_label">Total</string>
+    <string name="millis_value">%1$d ms</string>
+    <string name="seconds_value">%1$.1f s</string>
     <string name="error_message">Error: %1$s</string>
     <string name="token_comparison_title">Token comparison</string>
     <string name="compare_chip">Compare: %1$s</string>

@@ -30,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -128,6 +129,24 @@ private fun AssistantMessage(exchange: ChatExchange) {
             exchange.reply?.let { reply ->
                 Text(text = reply, style = MaterialTheme.typography.bodyLarge)
             }
+            exchange.timeToFirstTokenMillis?.let { timeToFirstTokenMillis ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TimingChip(
+                        label = stringResource(R.string.time_to_first_token_label),
+                        value = stringResource(R.string.millis_value, timeToFirstTokenMillis),
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    exchange.totalMillis?.let { totalMillis ->
+                        TimingChip(
+                            label = stringResource(R.string.total_time_label),
+                            value = stringResource(R.string.seconds_value, totalMillis / 1000f),
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                    }
+                }
+            }
             if (exchange.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             }
@@ -137,6 +156,24 @@ private fun AssistantMessage(exchange: ChatExchange) {
                     color = MaterialTheme.colorScheme.error
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun TimingChip(label: String, value: String, containerColor: Color, contentColor: Color) {
+    Surface(shape = CircleShape, color = containerColor, contentColor = contentColor) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = label, style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.ai.type.Content
 import com.google.firebase.ai.type.content
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.UUID
+import kotlin.time.TimeSource
 
 private const val HISTORY_FILE_NAME = "chat_history.json" //No I18N
 private const val TITLE_MAX_LENGTH = 40
@@ -34,7 +36,9 @@ data class ChatExchange(
     val promptTokens: Int? = null,
     val reply: String? = null,
     val comparison: TokenComparison? = null,
-    val error: String? = null
+    val error: String? = null,
+    val timeToFirstTokenMillis: Long? = null,
+    val totalMillis: Long? = null
 )
 
 data class Conversation(
@@ -59,6 +63,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(ChatUiState())
     val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
+
+    private var replyJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -122,7 +128,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 isSending = true
             )
         }
-        viewModelScope.launch {
+        replyJob = viewModelScope.launch {
             try {
                 val model = geminiModel(modelName)
                 val promptTokens = model.countTokens(prompt).totalTokens
@@ -140,8 +146,22 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                     )
                     updateExchange(conversationId, exchangeId) { it.copy(comparison = comparison) }
                 }
-                val reply = model.startChat(chatHistory(earlierExchanges)).sendMessage(prompt).text.orEmpty()
-                updateExchange(conversationId, exchangeId) { it.copy(reply = reply) }
+                val requestStart = TimeSource.Monotonic.markNow()
+                var reply = ""
+                model.startChat(chatHistory(earlierExchanges)).sendMessageStream(prompt).collect { chunk ->
+                    val chunkText = chunk.text.orEmpty()
+                    if (chunkText.isEmpty()) return@collect
+                    val elapsedMillis = requestStart.elapsedNow().inWholeMilliseconds
+                    reply += chunkText
+                    updateExchange(conversationId, exchangeId) {
+                        it.copy(
+                            reply = reply,
+                            timeToFirstTokenMillis = it.timeToFirstTokenMillis ?: elapsedMillis
+                        )
+                    }
+                }
+                val totalMillis = requestStart.elapsedNow().inWholeMilliseconds
+                updateExchange(conversationId, exchangeId) { it.copy(totalMillis = totalMillis) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -152,6 +172,10 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 saveHistory()
             }
         }
+    }
+
+    fun stopReply() {
+        replyJob?.cancel()
     }
 
     private fun chatHistory(exchanges: List<ChatExchange>): List<Content> =
