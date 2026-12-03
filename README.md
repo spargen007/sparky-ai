@@ -10,9 +10,13 @@ prompt, and it can compare the token count of the same text in two languages.
 
 - **Chat with Gemini.** Type a prompt and get a reply. The app uses Firebase AI Logic, so no
   API key is in the app.
+- **Journey.** The home screen lists the 31 days of the challenge. Each day has its own page
+  with its tools, your notes and its chats. New chats are saved under the active day.
 - **Streaming replies.** The reply shows chunk by chunk while Gemini writes it. A stop button
   cancels the reply.
 - **Reply timing.** Each reply shows the time to first token (TTFT) and the total time.
+- **Sampling playground.** Sliders for temperature, Top-K and Top-P show how a model picks
+  the next word. This screen uses made-up scores and calls no AI model.
 - **Prompt token count.** Each message shows how many tokens the prompt uses.
 - **Token comparison.** Select a second language before you send. The app translates the
   prompt, counts the tokens of both versions, and shows which one uses more.
@@ -64,7 +68,12 @@ The Firebase configuration file is not in this repository. Use your own Firebase
 | `ChatHistoryDrawer.kt` | Chat list with rename and delete |
 | `ChatHistoryStore.kt` | Reads and writes the chat history file |
 | `ChatSettings.kt` | Saved model and comparison language |
+| `JourneyScreen.kt` | List of the 31 days with their status |
+| `DayScreen.kt` | One day: tools, notes and chats |
 | `GeminiModelFactory.kt` | Creates the Gemini model from a model name |
+| `Sampler.kt` | Softmax with temperature, Top-K and Top-P cut, and the weighted pick |
+| `SamplingPlaygroundScreen.kt` | Sliders, word bars and the pick button |
+| `SamplingPlaygroundViewModel.kt` | Slider values and pick counts |
 
 ## Limits
 

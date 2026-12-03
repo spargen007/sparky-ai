@@ -24,6 +24,7 @@ private const val TRANSLATION = "translation" //No I18N
 private const val TRANSLATION_TOKENS = "translationTokens" //No I18N
 private const val TIME_TO_FIRST_TOKEN_MILLIS = "timeToFirstTokenMillis" //No I18N
 private const val TOTAL_MILLIS = "totalMillis" //No I18N
+private const val DAY = "day" //No I18N
 
 class ChatHistoryStore(private val file: File) {
 
@@ -51,6 +52,7 @@ class ChatHistoryStore(private val file: File) {
         .put(ID, id)
         .put(TITLE, title)
         .put(UPDATED_AT, updatedAt)
+        .put(DAY, day)
         .put(EXCHANGES, JSONArray(exchanges.map { it.toJson() }))
 
     private fun ChatExchange.toJson() = JSONObject()
@@ -76,7 +78,8 @@ class ChatHistoryStore(private val file: File) {
             id = getString(ID),
             title = getString(TITLE),
             updatedAt = getLong(UPDATED_AT),
-            exchanges = List(exchanges.length()) { exchanges.getJSONObject(it).toExchange() }
+            exchanges = List(exchanges.length()) { exchanges.getJSONObject(it).toExchange() },
+            day = if (has(DAY)) getInt(DAY) else challengeDayOf(getLong(UPDATED_AT))
         )
     }
 

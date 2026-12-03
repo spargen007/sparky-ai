@@ -3,6 +3,7 @@ package com.sparky.androidai
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -24,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -37,10 +39,14 @@ fun ChatHistoryDrawer(
     onRename: (conversationId: String, title: String) -> Unit,
     onDelete: (conversationId: String) -> Unit,
     onDeleteAll: () -> Unit,
+    onMove: (conversationId: String, day: Int) -> Unit,
+    onOpenJourney: () -> Unit,
+    activeDay: Int,
     modifier: Modifier = Modifier
 ) {
     var conversationToRename by remember { mutableStateOf<Conversation?>(null) }
     var conversationToDelete by remember { mutableStateOf<Conversation?>(null) }
+    var conversationToMove by remember { mutableStateOf<Conversation?>(null) }
     var isDeleteAllDialogVisible by remember { mutableStateOf(false) }
 
     Column(modifier = modifier.padding(12.dp)) {
@@ -53,8 +59,15 @@ fun ChatHistoryDrawer(
             Icon(painter = painterResource(R.drawable.ic_add), contentDescription = null)
             Text(text = stringResource(R.string.new_chat), modifier = Modifier.padding(start = 8.dp))
         }
+        NavigationDrawerItem(
+            label = { Text(stringResource(R.string.journey)) },
+            icon = { Icon(painter = painterResource(R.drawable.ic_spark), contentDescription = null) },
+            selected = false,
+            onClick = onOpenJourney,
+            modifier = Modifier.padding(top = 8.dp)
+        )
         Text(
-            text = stringResource(R.string.chat_history_title),
+            text = stringResource(R.string.day_chats_title, activeDay),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 12.dp, top = 20.dp, bottom = 8.dp)
@@ -79,6 +92,7 @@ fun ChatHistoryDrawer(
                         badge = {
                             ConversationOptionsMenu(
                                 onRename = { conversationToRename = conversation },
+                                onMove = { conversationToMove = conversation },
                                 onDelete = { conversationToDelete = conversation }
                             )
                         }
@@ -99,6 +113,15 @@ fun ChatHistoryDrawer(
                 conversationToRename = null
             },
             onDismiss = { conversationToRename = null }
+        )
+    }
+    conversationToMove?.let { conversation ->
+        MoveToDayDialog(
+            onConfirm = { day ->
+                onMove(conversation.id, day)
+                conversationToMove = null
+            },
+            onDismiss = { conversationToMove = null }
         )
     }
     conversationToDelete?.let { conversation ->
@@ -126,7 +149,7 @@ fun ChatHistoryDrawer(
 }
 
 @Composable
-private fun ConversationOptionsMenu(onRename: () -> Unit, onDelete: () -> Unit) {
+private fun ConversationOptionsMenu(onRename: () -> Unit, onMove: () -> Unit, onDelete: () -> Unit) {
     var isExpanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { isExpanded = true }) {
@@ -141,6 +164,13 @@ private fun ConversationOptionsMenu(onRename: () -> Unit, onDelete: () -> Unit) 
                 onClick = {
                     isExpanded = false
                     onRename()
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.move_to_day)) },
+                onClick = {
+                    isExpanded = false
+                    onMove()
                 }
             )
             DropdownMenuItem(
@@ -173,6 +203,33 @@ private fun RenameChatDialog(currentTitle: String, onConfirm: (String) -> Unit, 
                 Text(stringResource(R.string.save))
             }
         },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+        }
+    )
+}
+
+@Composable
+private fun MoveToDayDialog(onConfirm: (day: Int) -> Unit, onDismiss: () -> Unit) {
+    val dayTitles = stringArrayResource(R.array.day_titles)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.move_to_day)) },
+        text = {
+            LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+                items(dayTitles.size) { index ->
+                    TextButton(onClick = { onConfirm(index + 1) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(R.string.day_with_title, index + 1, dayTitles[index]),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }

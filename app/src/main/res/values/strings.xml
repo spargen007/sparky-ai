@@ -18,7 +18,6 @@
     <string name="more_tokens_verdict">%1$s uses %2$d more tokens (%3$d%% more)</string>
     <string name="same_token_count">Both use the same number of tokens</string>
     <string name="open_chat_history">Open chat history</string>
-    <string name="chat_history_title">Chats</string>
     <string name="new_chat">New chat</string>
     <string name="no_chats">No chats yet</string>
     <string name="chat_options">Chat options</string>
@@ -33,6 +32,121 @@
     <string name="clear_all_chats">Delete all chats</string>
     <string name="clear_all_chats_title">Delete all chats?</string>
     <string name="clear_all_chats_message">All %1$d chats will be deleted. You cannot undo this.</string>
+    <string name="back">Back</string>
+    <string name="sampling_playground">Sampling playground</string>
+    <string name="scenario_android">Android</string>
+    <string name="scenario_date">Date from email</string>
+    <string name="scenario_birthday">Birthday message</string>
+    <string name="sentence_android">The best thing about Android is that it\'s</string>
+    <string name="sentence_date">Email: \"Let\'s meet on 14 March at 10 AM.\" The meeting date is</string>
+    <string name="sentence_birthday">Happy birthday! I hope your day is</string>
+    <string name="hint_date">One correct answer exists. Use a low temperature.</string>
+    <string name="hint_birthday">Many good answers exist. Use a high temperature.</string>
+    <string name="sentence_blank" translatable="false">___</string>
+    <string name="correct_picks">%1$d of %2$d picks are correct</string>
+    <string name="temperature_value">Temperature: %1$.1f</string>
+    <string name="top_k_value">Top-K: %1$d</string>
+    <string name="top_p_value">Top-P: %1$.1f</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="pick_count">×%1$d</string>
+    <string name="pick_words">Pick %1$d words</string>
+    <plurals name="pick_summary">
+        <item quantity="one">%1$d picks gave %2$d different word</item>
+        <item quantity="other">%1$d picks gave %2$d different words</item>
+    </plurals>
+    <string name="sampling_note">No AI model runs on this screen. The scores are made up, so you can see how temperature, Top-K and Top-P change the pick.</string>
+    <string name="journey">Journey</string>
+    <string name="day_number">Day %1$d</string>
+    <string name="day_with_title">Day %1$d · %2$s</string>
+    <string name="day_chats_title">Day %1$d chats</string>
+    <string name="day_status_active">Active</string>
+    <string name="day_status_notes">Notes</string>
+    <string name="journey_overline">31 days of Android AI</string>
+    <string name="days_started">%1$d of %2$d days started</string>
+    <string name="continue_day">Continue Day %1$d</string>
+    <string-array name="week_titles">
+        <item>Week 1 · Your first AI app</item>
+        <item>Week 2 · On-device AI</item>
+        <item>Week 3 · Agents</item>
+        <item>Week 4 · Production AI engineer</item>
+        <item>Final days · Launch</item>
+    </string-array>
+    <plurals name="day_chat_count">
+        <item quantity="one">%1$d chat</item>
+        <item quantity="other">%1$d chats</item>
+    </plurals>
+    <string name="work_on_this_day">Work on this day</string>
+    <string name="active_day">Active day</string>
+    <string name="tools_title">Tools</string>
+    <string name="my_notes_title">My notes</string>
+    <string name="notes_placeholder">Write your numbers and what you learned</string>
+    <string name="move_to_day">Move to day</string>
+    <string-array name="day_titles">
+        <item>What an LLM really is</item>
+        <item>Make it stream</item>
+        <item>Control the randomness</item>
+        <item>Steer the model</item>
+        <item>Give your chat a memory</item>
+        <item>Reliable output</item>
+        <item>Production-safe, then ship</item>
+        <item>Why on-device AI</item>
+        <item>Ready-made on-device AI</item>
+        <item>Run your own model</item>
+        <item>Make models fit</item>
+        <item>Ship a model</item>
+        <item>Build an inference harness</item>
+        <item>Hybrid routing, then ship</item>
+        <item>AI that sees</item>
+        <item>Meaning as numbers</item>
+        <item>Search by meaning</item>
+        <item>RAG</item>
+        <item>AI that acts</item>
+        <item>Agents</item>
+        <item>Voice, then ship</item>
+        <item>Is it good?</item>
+        <item>Auto-grading</item>
+        <item>Break your AI</item>
+        <item>Follow the money</item>
+        <item>See it in production</item>
+        <item>AI-driven UI</item>
+        <item>Code with AI, then ship</item>
+        <item>The FDE mindset</item>
+        <item>Production checklist</item>
+        <item>Demo Day</item>
+    </string-array>
+    <string-array name="day_terms">
+        <item>Tokens · Inference · Context window</item>
+        <item>Streaming · Latency · TTFT</item>
+        <item>Temperature · Top-K · Top-P</item>
+        <item>System instructions · Prompt engineering · Few-shot</item>
+        <item>Multi-turn chat · History · Token counting</item>
+        <item>Structured output · JSON schema</item>
+        <item>Errors and retries · Rate limits · App Check</item>
+        <item>Privacy · Cost · Gemini Nano</item>
+        <item>ML Kit GenAI APIs</item>
+        <item>Gemma · MediaPipe LLM Inference</item>
+        <item>Quantization · Size vs quality</item>
+        <item>Model download · WorkManager</item>
+        <item>InferenceEngine · Tokens/sec · Metrics</item>
+        <item>Cloud vs device routing</item>
+        <item>Multimodal input</item>
+        <item>Embeddings · Cosine similarity</item>
+        <item>Chunking · Vector search</item>
+        <item>Retrieval-augmented generation · Citations</item>
+        <item>Function calling · Tool use</item>
+        <item>Agent loop · Agent memory</item>
+        <item>Gemini Live · Real-time voice</item>
+        <item>Hallucinations · Evals</item>
+        <item>LLM-as-judge</item>
+        <item>Prompt injection · Guardrails</item>
+        <item>Token costs · Context caching</item>
+        <item>AI observability</item>
+        <item>Generative UI · Compose</item>
+        <item>AI-assisted coding</item>
+        <item>Scoping AI features · Measuring success</item>
+        <item>Combine everything · Release build</item>
+        <item>Demo · Launch</item>
+    </string-array>
     <string-array name="gemini_models" translatable="false">
         <item>gemini-3.6-flash</item>
         <item>gemini-3.8-flash</item>

@@ -4,7 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import com.sparky.androidai.ui.theme.AndroidAiTheme
+
+private enum class AppScreen { Journey, Day, Chat, SamplingPlayground }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -12,7 +19,26 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AndroidAiTheme {
-                ChatScreen()
+                var screen by rememberSaveable { mutableStateOf(AppScreen.Journey) }
+                var viewedDay by rememberSaveable { mutableIntStateOf(1) }
+                val openDay = { day: Int ->
+                    viewedDay = day
+                    screen = AppScreen.Day
+                }
+                when (screen) {
+                    AppScreen.Journey -> JourneyScreen(onOpenDay = openDay)
+                    AppScreen.Day -> DayScreen(
+                        day = viewedDay,
+                        onBack = { screen = AppScreen.Journey },
+                        onOpenChat = { screen = AppScreen.Chat },
+                        onOpenSamplingPlayground = { screen = AppScreen.SamplingPlayground }
+                    )
+                    AppScreen.Chat -> ChatScreen(
+                        onOpenJourney = { screen = AppScreen.Journey },
+                        onOpenDay = openDay
+                    )
+                    AppScreen.SamplingPlayground -> SamplingPlaygroundScreen(onBack = { screen = AppScreen.Day })
+                }
             }
         }
     }

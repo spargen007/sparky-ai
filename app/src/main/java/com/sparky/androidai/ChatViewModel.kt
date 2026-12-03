@@ -1,6 +1,7 @@
 package com.sparky.androidai
 
 import android.app.Application
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.ai.type.Content
@@ -45,14 +46,19 @@ data class Conversation(
     val id: String,
     val title: String,
     val updatedAt: Long,
-    val exchanges: List<ChatExchange>
+    val exchanges: List<ChatExchange>,
+    val day: Int
 )
 
 data class ChatUiState(
     val conversations: List<Conversation> = emptyList(),
     val currentConversationId: String? = null,
-    val isSending: Boolean = false
+    val isSending: Boolean = false,
+    val activeDay: Int
 ) {
+    val activeDayConversations: List<Conversation>
+        get() = conversations.filter { it.day == activeDay }
+
     val currentExchanges: List<ChatExchange>
         get() = conversations.firstOrNull { it.id == currentConversationId }?.exchanges.orEmpty()
 }
@@ -61,7 +67,11 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     private val historyStore = ChatHistoryStore(File(application.filesDir, HISTORY_FILE_NAME))
 
-    private val _uiState = MutableStateFlow(ChatUiState())
+    private val settings = application.chatSettings()
+
+    private val _uiState = MutableStateFlow(
+        ChatUiState(activeDay = settings.getInt(ACTIVE_DAY_KEY, challengeDayOf(System.currentTimeMillis())))
+    )
     val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
 
     private var replyJob: Job? = null
@@ -83,8 +93,24 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(currentConversationId = null) }
     }
 
+    fun setActiveDay(day: Int) {
+        if (day == _uiState.value.activeDay) return
+        _uiState.update { it.copy(activeDay = day, currentConversationId = null) }
+        settings.edit { putInt(ACTIVE_DAY_KEY, day) }
+    }
+
     fun openConversation(conversationId: String) {
+        val conversation = _uiState.value.conversations.firstOrNull { it.id == conversationId } ?: return
+        setActiveDay(conversation.day)
         _uiState.update { it.copy(currentConversationId = conversationId) }
+    }
+
+    fun moveConversation(conversationId: String, day: Int) {
+        updateConversation(conversationId) { it.copy(day = day) }
+        _uiState.update { state ->
+            state.copy(currentConversationId = state.currentConversationId.takeIf { it != conversationId })
+        }
+        saveHistory()
     }
 
     fun renameConversation(conversationId: String, title: String) {
@@ -103,8 +129,13 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         saveHistory()
     }
 
-    fun deleteAllConversations() {
-        _uiState.update { it.copy(conversations = emptyList(), currentConversationId = null) }
+    fun deleteActiveDayConversations() {
+        _uiState.update { state ->
+            state.copy(
+                conversations = state.conversations.filter { it.day != state.activeDay },
+                currentConversationId = null
+            )
+        }
         saveHistory()
     }
 
@@ -115,7 +146,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         var earlierExchanges = emptyList<ChatExchange>()
         _uiState.update { state ->
             val conversation = state.conversations.firstOrNull { it.id == conversationId }
-                ?: Conversation(conversationId, prompt.trim().take(TITLE_MAX_LENGTH), 0L, emptyList())
+                ?: Conversation(conversationId, prompt.trim().take(TITLE_MAX_LENGTH), 0L, emptyList(), state.activeDay)
             exchangeId = (conversation.exchanges.maxOfOrNull { it.id } ?: -1L) + 1
             earlierExchanges = conversation.exchanges
             val updatedConversation = conversation.copy(
