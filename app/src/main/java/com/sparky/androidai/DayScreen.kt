@@ -45,7 +45,7 @@ fun DayScreen(
     day: Int,
     onBack: () -> Unit,
     onOpenChat: () -> Unit,
-    onOpenSamplingPlayground: () -> Unit,
+    onOpenTool: (DayTool) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ChatViewModel = viewModel()
 ) {
@@ -118,14 +118,17 @@ fun DayScreen(
                 }
             }
 
-            if (day == SAMPLING_PLAYGROUND_DAY) {
+            val dayTools = DayTool.entries.filter { it.day == day }
+            if (dayTools.isNotEmpty()) {
                 SectionTitle(text = stringResource(R.string.tools_title))
-                NavigationDrawerItem(
-                    label = { Text(stringResource(R.string.sampling_playground)) },
-                    icon = { Icon(painter = painterResource(R.drawable.ic_spark), contentDescription = null) },
-                    selected = true,
-                    onClick = onOpenSamplingPlayground
-                )
+                dayTools.forEach { tool ->
+                    NavigationDrawerItem(
+                        label = { Text(stringResource(tool.title)) },
+                        icon = { Icon(painter = painterResource(R.drawable.ic_spark), contentDescription = null) },
+                        selected = true,
+                        onClick = { onOpenTool(tool) }
+                    )
+                }
             }
 
             SectionTitle(text = stringResource(R.string.my_notes_title))

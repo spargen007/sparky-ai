@@ -55,6 +55,17 @@
         <item quantity="other">%1$d picks gave %2$d different words</item>
     </plurals>
     <string name="sampling_note">No AI model runs on this screen. The scores are made up, so you can see how temperature, Top-K and Top-P change the pick.</string>
+    <string name="roast_my_code">Roast My Code</string>
+    <string name="roast_code_placeholder">Paste your Kotlin code here</string>
+    <string name="roast_me">Roast me</string>
+    <string name="use_sample_code">Use sample code</string>
+    <string name="style_plain">Plain</string>
+    <string name="style_persona">Persona</string>
+    <string name="style_examples">Persona + examples</string>
+    <string name="fix_label">Fix</string>
+    <string name="score_out_of" translatable="false">/10</string>
+    <string name="roast_card_footer">Roasted by my own AI app · #31DaysOfAndroidAI</string>
+    <string name="share_roast_card">Share Roast Card</string>
     <string name="journey">Journey</string>
     <string name="day_number">Day %1$d</string>
     <string name="day_with_title">Day %1$d · %2$s</string>

@@ -17,6 +17,9 @@ prompt, and it can compare the token count of the same text in two languages.
 - **Reply timing.** Each reply shows the time to first token (TTFT) and the total time.
 - **Sampling playground.** Sliders for temperature, Top-K and Top-P show how a model picks
   the next word. This screen uses made-up scores and calls no AI model.
+- **Roast My Code.** Paste Kotlin code and get a roast, a fix and a score. A system
+  instruction sets the persona, and two examples set the format. Share the result as an
+  image card.
 - **Prompt token count.** Each message shows how many tokens the prompt uses.
 - **Token comparison.** Select a second language before you send. The app translates the
   prompt, counts the tokens of both versions, and shows which one uses more.
@@ -71,6 +74,12 @@ The Firebase configuration file is not in this repository. Use your own Firebase
 | `JourneyScreen.kt` | List of the 31 days with their status |
 | `DayScreen.kt` | One day: tools, notes and chats |
 | `GeminiModelFactory.kt` | Creates the Gemini model from a model name |
+| `Prompts.kt` | Persona and few-shot examples for the roast reviewer |
+| `RoastModels.kt` | One Gemini model for each prompt style |
+| `RoastParser.kt` | Reads the Roast, Fix and Score lines of a reply |
+| `RoastScreen.kt` | Code field, style chips, roast button and share button |
+| `RoastCard.kt` | The dark share card with the score counter |
+| `RoastCardSharing.kt` | Saves the card as an image and opens the share sheet |
 | `Sampler.kt` | Softmax with temperature, Top-K and Top-P cut, and the weighted pick |
 | `SamplingPlaygroundScreen.kt` | Sliders, word bars and the pick button |
 | `SamplingPlaygroundViewModel.kt` | Slider values and pick counts |
