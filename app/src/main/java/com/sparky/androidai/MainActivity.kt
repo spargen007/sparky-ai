@@ -11,7 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.sparky.androidai.ui.theme.AndroidAiTheme
 
-private enum class AppScreen { Journey, Day, Chat, SamplingPlayground, Roast }
+private enum class AppScreen { Journey, Day, Chat, SamplingPlayground, Roast, MockInterviewer }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
                             screen = when (tool) {
                                 DayTool.SamplingPlayground -> AppScreen.SamplingPlayground
                                 DayTool.RoastMyCode -> AppScreen.Roast
+                                DayTool.MockInterviewer -> AppScreen.MockInterviewer
                             }
                         }
                     )
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
                     )
                     AppScreen.SamplingPlayground -> SamplingPlaygroundScreen(onBack = { screen = AppScreen.Day })
                     AppScreen.Roast -> RoastScreen(onBack = { screen = AppScreen.Day })
+                    AppScreen.MockInterviewer -> MockInterviewerScreen(onBack = { screen = AppScreen.Day })
                 }
             }
         }

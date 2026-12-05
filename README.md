@@ -20,6 +20,9 @@ prompt, and it can compare the token count of the same text in two languages.
 - **Roast My Code.** Paste Kotlin code and get a roast, a fix and a score. A system
   instruction sets the persona, and two examples set the format. Share the result as an
   image card.
+- **Mock Interviewer.** An AI interviewer asks 5 questions and builds on your answers. A
+  meter shows the tokens and the cost of each request. The scorecard compares full memory
+  with a memory of the last 3 turns.
 - **Prompt token count.** Each message shows how many tokens the prompt uses.
 - **Token comparison.** Select a second language before you send. The app translates the
   prompt, counts the tokens of both versions, and shows which one uses more.
@@ -80,6 +83,10 @@ The Firebase configuration file is not in this repository. Use your own Firebase
 | `RoastScreen.kt` | Code field, style chips, roast button and share button |
 | `RoastCard.kt` | The dark share card with the score counter |
 | `RoastCardSharing.kt` | Saves the card as an image and opens the share sheet |
+| `Interview.kt` | Interviewer prompt, chat history with a memory mode, and token usage |
+| `InterviewViewModel.kt` | Interview state, the 5 answers and the two final scorecards |
+| `InterviewSetupScreen.kt`, `InterviewChatScreen.kt`, `InterviewScorecardScreen.kt` | The three interview screens |
+| `ScorecardParser.kt` | Reads the Score, Strongest, Weakest and Study next lines |
 | `Sampler.kt` | Softmax with temperature, Top-K and Top-P cut, and the weighted pick |
 | `SamplingPlaygroundScreen.kt` | Sliders, word bars and the pick button |
 | `SamplingPlaygroundViewModel.kt` | Slider values and pick counts |

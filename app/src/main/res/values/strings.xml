@@ -66,6 +66,41 @@
     <string name="score_out_of" translatable="false">/10</string>
     <string name="roast_card_footer">Roasted by my own AI app · #31DaysOfAndroidAI</string>
     <string name="share_roast_card">Share Roast Card</string>
+    <string name="mock_interviewer">Mock Interviewer</string>
+    <string name="interview_setup_title">Ready for your interview?</string>
+    <string name="interview_setup_subtitle">%1$d questions. The interviewer builds on your answers.</string>
+    <string name="interview_topic">Topic</string>
+    <string name="interview_level">Level</string>
+    <string name="start_interview">Start interview</string>
+    <string name="question_progress">Question %1$d of %2$d</string>
+    <string name="token_meter">%1$,d tokens · $%2$.4f</string>
+    <string name="answer_placeholder">Type your answer</string>
+    <string name="retry">Retry</string>
+    <string name="interview_name">%1$s · %2$s</string>
+    <string name="score_value" translatable="false">%1$d/10</string>
+    <string name="score_missing" translatable="false">–</string>
+    <string name="strongest_answer">Strongest answer</string>
+    <string name="weakest_answer">Weakest answer</string>
+    <string name="study_next">Study next</string>
+    <string name="full_memory">Full memory</string>
+    <string name="last_three_turns">Last 3 turns</string>
+    <string name="last_three_turns_scorecard">Scorecard from the last 3 turns</string>
+    <string name="input_tokens">%1$,d input tokens</string>
+    <string name="interview_card_footer">Interviewed by my own AI app · #31DaysOfAndroidAI</string>
+    <string name="share">Share</string>
+    <string name="new_interview">New interview</string>
+    <string-array name="interview_topics">
+        <item>Compose</item>
+        <item>Coroutines</item>
+        <item>Architecture</item>
+        <item>Performance</item>
+        <item>Testing</item>
+    </string-array>
+    <string-array name="interview_levels">
+        <item>Junior</item>
+        <item>Mid</item>
+        <item>Senior</item>
+    </string-array>
     <string name="journey">Journey</string>
     <string name="day_number">Day %1$d</string>
     <string name="day_with_title">Day %1$d · %2$s</string>

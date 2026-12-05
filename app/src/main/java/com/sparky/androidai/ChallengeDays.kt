@@ -5,7 +5,8 @@ import java.util.Calendar
 
 enum class DayTool(val day: Int, @StringRes val title: Int) {
     SamplingPlayground(3, R.string.sampling_playground),
-    RoastMyCode(4, R.string.roast_my_code)
+    RoastMyCode(4, R.string.roast_my_code),
+    MockInterviewer(5, R.string.mock_interviewer)
 }
 
 fun challengeDayOf(timeMillis: Long): Int =
